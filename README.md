@@ -1,72 +1,148 @@
-# FinEase — AsyncStorage Edition
+# 💰 FinEase — Finance Analyzer
 
-This is the AsyncStorage-converted version of FinEase. The original MongoDB + Express backend has been fully removed. All data is now stored locally on the device using `@react-native-async-storage/async-storage`.
+A modern, offline-first financial management application built with React Native and Expo. FinEase helps you track expenses, manage budgets, and achieve your financial goals—all with data stored securely on your device.
 
-## What Changed
+## ✨ Features
 
-| Before | After |
-|---|---|
-| MongoDB Atlas + Mongoose | `@react-native-async-storage/async-storage` |
-| Express REST API (`/api/transactions`, etc.) | Local service layer (`services/storage.ts`) |
-| `fetch('http://192.168.x.x:5000/api/...')` calls in every screen | Direct calls to `TransactionStorage`, `BudgetStorage`, `GoalStorage` |
-| `backend/` folder (models, controllers, routes, config) | Deleted — not needed |
-| `axios` dependency | Removed |
+- 📊 **Transaction Tracking** — Log income and expenses with detailed descriptions
+- 💳 **Budget Management** — Create and monitor category-based budgets
+- 🎯 **Goal Tracking** — Set and track financial goals with visual progress
+- 📈 **Financial Insights** — View charts and analytics for better financial planning
+- 🔒 **Complete Privacy** — All data is stored locally on your device using AsyncStorage
+- 📱 **Cross-Platform** — Works seamlessly on Android and iOS devices
 
-## Setup
+## 🚀 Quick Start
+
+### Download the APK (Android)
+
+The easiest way to get started is to download the pre-built APK file:
+
+1. Navigate to the [FinEase_Finance-Analyzer.apk](https://github.com/Jayant-Baliyan/FinEase_Finance-Analyzer/raw/main/FinEase_Finance-Analyzer.apk) file in this repository
+2. Click the **Download** button (or right-click and select "Save link as...")
+3. Transfer the `.apk` file to your Android device
+4. Open the file manager on your device and tap the APK file to install
+5. Grant the necessary permissions when prompted
+6. Launch **Finance-Analyzer** from your app drawer
+
+**Requirements:** Android 5.0 (API 21) or higher
+
+### Build from Source
+
+If you prefer to build the app yourself:
 
 ```bash
+# Clone the repository
+git clone https://github.com/Jayant-Baliyan/FinEase_Finance-Analyzer.git
+cd FinEase_Finance-Analyzer
+
 # Install dependencies
 npm install
 
-# Start the app
+# Start the development server
 npx expo start
+
+# For Android
+npx expo start --android
+
+# For iOS
+npx expo start --ios
+
+# For Web
+npx expo start --web
 ```
 
-No `.env` file, no MongoDB URI, no running a backend server — it all just works.
+## 📋 Tech Stack
 
-## Architecture
+- **Frontend:** React Native, TypeScript
+- **State Management:** React Hooks
+- **Storage:** AsyncStorage (local device storage)
+- **UI Components:** React Native, Expo Vector Icons
+- **Navigation:** Expo Router
+- **Charts:** React Native Chart Kit
+- **Build Tool:** Expo, EAS Build
+
+## 🏗️ Architecture
+
+The app follows a clean architecture with local-first data management:
 
 ```
-services/
-  storage.ts        ← All AsyncStorage CRUD logic for Transactions, Budgets, Goals
-
-app/(tabs)/
-  transactions.tsx  ← Uses TransactionStorage (was: fetch to :5000/api/transactions)
-  budgets.tsx       ← Uses BudgetStorage     (was: fetch to :5000/api/budgets)
-  goals.tsx         ← Uses GoalStorage       (was: fetch to :5000/api/goals)
+src/
+├── app/                    # Expo Router app structure
+│   └── (tabs)/             # Tabbed interface
+│       ├── transactions.tsx
+│       ├── budgets.tsx
+│       └── goals.tsx
+├── components/             # Reusable React components
+├── services/
+│   └── storage.ts          # AsyncStorage CRUD logic
+├── constants/              # App constants & config
+└── assets/                 # Images, icons, fonts
 ```
 
-### Storage Keys
+## 💾 Data Storage
 
-Data is persisted under these AsyncStorage keys:
-- `finease_transactions`
-- `finease_budgets`
-- `finease_goals`
+All data is persisted locally on your device using AsyncStorage under these keys:
 
-### ID Generation
+- `finease_transactions` — Transaction history
+- `finease_budgets` — Budget categories and limits
+- `finease_goals` — Financial goals and progress
 
-MongoDB's `_id` (ObjectId) is replaced with a `timestamp + random string` ID so all existing `keyExtractor={(item) => item._id}` references work unchanged.
+**No backend server required. Your data is yours alone.**
 
-## API Reference (`services/storage.ts`)
+## 🔧 Available Commands
 
-```ts
-// Transactions
-TransactionStorage.getAll()                          → Transaction[]
-TransactionStorage.add(description, amount)          → Transaction
-TransactionStorage.update(id, { description, amount, date }) → Transaction | null
-TransactionStorage.delete(id)                        → boolean
-TransactionStorage.getIncome()                       → Transaction[]
-TransactionStorage.getExpenses()                     → Transaction[]
-
-// Budgets
-BudgetStorage.getAll()                               → Budget[]
-BudgetStorage.add(category, amount)                  → Budget
-BudgetStorage.update(id, { category, amount })       → Budget | null
-BudgetStorage.delete(id)                             → boolean
-
-// Goals
-GoalStorage.getAll()                                 → Goal[]
-GoalStorage.add(title, amount)                       → Goal
-GoalStorage.update(id, { title, amount })            → Goal | null
-GoalStorage.delete(id)                               → boolean
+```bash
+npm start              # Start development server
+npm run android        # Run on Android emulator/device
+npm run ios            # Run on iOS simulator/device
+npm run web            # Run in web browser
+npm run test           # Run test suite
+npm run lint           # Run linter
+npm run reset-project  # Reset project to default state
 ```
+
+## 📚 API Reference
+
+### Transaction Storage
+
+```typescript
+TransactionStorage.getAll()                          // Get all transactions
+TransactionStorage.add(description, amount)          // Add new transaction
+TransactionStorage.update(id, data)                  // Update transaction
+TransactionStorage.delete(id)                        // Delete transaction
+TransactionStorage.getIncome()                       // Get income only
+TransactionStorage.getExpenses()                     // Get expenses only
+```
+
+### Budget Storage
+
+```typescript
+BudgetStorage.getAll()                               // Get all budgets
+BudgetStorage.add(category, amount)                  // Add new budget
+BudgetStorage.update(id, data)                       // Update budget
+BudgetStorage.delete(id)                             // Delete budget
+```
+
+### Goal Storage
+
+```typescript
+GoalStorage.getAll()                                 // Get all goals
+GoalStorage.add(title, amount)                       // Add new goal
+GoalStorage.update(id, data)                         // Update goal
+GoalStorage.delete(id)                               // Delete goal
+```
+
+
+## 📄 License
+
+This project is provided as-is for educational and personal use.
+
+## 👨‍💻 Author
+
+**Jayant Baliyan**
+- GitHub: [@Jayant-Baliyan](https://github.com/Jayant-Baliyan)
+
+
+---
+
+**Made with ❤️ by Jayant Baliyan**
